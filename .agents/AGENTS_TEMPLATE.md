@@ -4,7 +4,7 @@ These instructions apply to the whole [project name] repository. Read this file 
 
 ## Shared working rules
 
-Read the project-agnostic baseline at `agent-guidance/PROJECT_WORKING_RULES.md` and this project’s completed supplement at `PROJECT_WORKING_RULES_SUPPLEMENT.md`. Keep the baseline intact; record applicability, narrow exceptions, and local requirements in the supplement.
+Read the project-agnostic baseline at `.agents/PROJECT_WORKING_RULES.md` and this project’s completed supplement at `PROJECT_WORKING_RULES_SUPPLEMENT.md`. Keep the baseline intact; record applicability, narrow exceptions, and local requirements in the supplement.
 
 ## Project context
 

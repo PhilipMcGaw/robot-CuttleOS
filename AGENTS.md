@@ -2,7 +2,7 @@
 
 These instructions apply throughout the `robot-CuttleOS` repository. Read them before inspecting or changing **any** project files. Follow any more-specific `AGENTS.md` in a subdirectory as well. The user’s current request and the active environment permissions take precedence over repository guidance.
 
-The reusable, project-agnostic baseline is in [`agent-guidance/PROJECT_WORKING_RULES.md`](agent-guidance/PROJECT_WORKING_RULES.md). Read and apply it together with these CuttleOS-specific instructions. This `AGENTS.md` is the project-specific layer for CuttleOS; it records the local context, applicability, and additional requirements. The companion templates in [`agent-guidance/`](agent-guidance/README.md) are provided for adoption in other repositories; they do not replace this active `AGENTS.md`.
+The reusable, project-agnostic baseline is in [`.agents/PROJECT_WORKING_RULES.md`](.agents/PROJECT_WORKING_RULES.md). Read and apply it together with these CuttleOS-specific instructions. This `AGENTS.md` is the project-specific layer for CuttleOS; it records the local context, applicability, and additional requirements. The companion templates in [`.agents/`](.agents/README.md) are provided for adoption in other repositories; they do not replace this active `AGENTS.md`.
 
 ## Project context and authority
 
