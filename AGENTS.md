@@ -73,3 +73,7 @@ When sources disagree, surface the conflict and explain which source governs the
 - Before pushing, fetch the configured remote and integrate its latest version of the target branch into the task branch. Resolve divergence while preserving unrelated work, then review the final diff and push.
 - If a concrete permission, sandbox, authentication, or remote-state blocker prevents the workflow, report it. Do not bypass the blocker, rewrite history, force-push, or include unrelated changes.
 - In the hand-off, summarise changed files, rationale, checks performed (if requested), and material uncertainty or blockers. Do not report a check as passed unless it was run and passed.
+
+## Common software engineering standard
+
+Apply the common [Embedded and Robotic Software Engineering Standard (ERSES) v1.0](https://github.com/PhilipMcGaw/labbook/blob/main/.agents/engineering_software_standard.md) to all new and materially changed software in this repository. This complements the reusable project working rules and CuttleOS-specific safety requirements; the stricter applicable requirement governs. Existing code is grandfathered: refactor only when edited, or when extracting/moving it into a reusable external file materially improves reuse, testing, or maintainability. Do not undertake wholesale legacy refactoring solely for compliance. Preserve behaviour unless a change is explicitly required and tested.
