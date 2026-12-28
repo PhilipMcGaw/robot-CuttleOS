@@ -245,6 +245,22 @@ function applyEffect(setting, value) {
 }
 
 function initialiseTuning() {
+  const screenInset = document.querySelector("#screen-inset");
+  const screenInsetValue = document.querySelector("#screen-inset-value");
+  try {
+    const savedInset = Number(localStorage.getItem("k9-sidescreen-inset"));
+    if (Number.isFinite(savedInset) && savedInset >= 0 && savedInset <= 120) screenInset.value = String(savedInset);
+  } catch { /* Keep the default inset when storage is unavailable. */ }
+  const updateScreenInset = () => {
+    const value = Number(screenInset.value);
+    document.documentElement.style.setProperty("--screen-inset", `${value}px`);
+    screenInsetValue.value = `${value} px`;
+    screenInsetValue.textContent = `${value} px`;
+    try { localStorage.setItem("k9-sidescreen-inset", String(value)); } catch { /* Keep tuning usable without storage. */ }
+  };
+  screenInset.addEventListener("input", updateScreenInset);
+  updateScreenInset();
+
   const phosphor = document.querySelector("#phosphor");
   try {
     const savedPhosphor = localStorage.getItem("k9-sidescreen-phosphor");

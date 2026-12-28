@@ -11,8 +11,10 @@ The first slice uses TelePage's cached 40-column by 25-row renderer with
 original K-9 pages 100 (information), 101 (power), 102 (systems), and 900
 (display test). It can show native teletext colours or warm-white,
 subdued-green, and amber phosphor presentations. Picture tuning controls
-adjust scanlines, glow, barrel curve, colour bleed, vignette, noise, and
-flicker. Bedstead is bundled for the character renderer. The cached upstream
+adjust the gap between the television frame and image area, plus scanlines,
+glow, barrel curve, colour bleed, vignette, noise, and flicker. The inset
+setting is saved in the browser when storage is available. Bedstead is bundled
+for the character renderer. The cached upstream
 files and their separate licences are recorded in
 `static/vendor/telepage/VENDORED.md`.
 
