@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070808">
+  <title>K-9 Side Television</title>
+  <link rel="stylesheet" href="./sidescreen.css">
+  <link rel="stylesheet" href="./vendor/telepage/bedstead.css">
+</head>
+<body>
+  <main class="television" aria-label="K-9 side television">
+    <div class="tv-frame">
+      <header class="tv-header"><span>K-9 / LOCAL TELEVISION</span><span id="clock">--:--:--</span></header>
+      <section class="tv-glass" aria-label="Teletext screen">
+        <canvas id="teletext-canvas" width="576" height="500" role="img" aria-label="Loading K-9 information page"></canvas>
+        <canvas id="effects-canvas" width="576" height="500" aria-hidden="true"></canvas>
+      </section>
+      <footer class="tv-footer"><span id="link-state">NATS LINK: OFFLINE</span><span id="data-time">WAITING FOR DATA</span></footer>
+    </div>
+
+    <nav class="page-nav" aria-label="Television pages">
+      <button type="button" data-page="100" aria-current="page">100 INFO</button>
+      <button type="button" data-page="101">101 POWER</button>
+      <button type="button" data-page="102">102 SYSTEMS</button>
+      <button type="button" data-page="900">900 TEST</button>
+    </nav>
+
+    <details class="tuning">
+      <summary>Picture tuning</summary>
+      <div class="tuning__body">
+        <label class="tuning__phosphor">Display colour
+          <select id="phosphor">
+            <option value="teletext">Teletext colour</option>
+            <option value="warm-white">Warm white</option>
+            <option value="green">Subdued green</option>
+            <option value="amber">Amber</option>
+          </select>
+        </label>
+        <div class="tuning__effects" id="effects"></div>
+        <button id="fullscreen" type="button">Full-screen picture</button>
+      </div>
+    </details>
+    <p class="television-note">K-9 side television · information display only</p>
+  </main>
+  <script src="./vendor/telepage/renderer.js" defer></script>
+  <script src="./vendor/telepage/crt-effects.js" defer></script>
+  <script src="./sidescreen.js" defer></script>
+</body>
+</html>

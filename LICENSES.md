@@ -39,7 +39,7 @@ This file is a project-maintenance guide, not legal advice. When distributing a 
 
 ## Currently bundled third-party components
 
-The following third-party components are currently shipped by the Cockpit or included in its frontend build. Their copyright and licence notices must be retained when the Cockpit is copied or distributed.
+The following third-party components are currently shipped by CuttleOS services or included in their frontend builds. Their copyright and licence notices must be retained when the relevant service is copied or distributed.
 
 || Component | Location/use | Licence / notice |
 ||---|---|---|
@@ -50,6 +50,8 @@ The following third-party components are currently shipped by the Cockpit or inc
 || jQuery | `cockpit/src/rov_cockpit/static/js/jquery.js` | MIT |
 || jQuery Flight Indicators | `cockpit/src/rov_cockpit/static/js/jquery.flightindicators.js` and `css/flightindicators.css` | GPL-3.0; the upstream notice is retained in `flightindicators.css` |
 || Weather Icons | `cockpit/src/rov_cockpit/static/css/weather-icons*.css` and `font/` | SIL OFL 1.1; retain the upstream font and CSS notices |
+|| TelePage renderer and CRT effects | `k9-sidescreen/static/vendor/telepage/renderer.js` and `crt-effects.js` | MIT; upstream copyright and licence are retained in `k9-sidescreen/static/vendor/telepage/LICENSE` |
+|| Bedstead teletext font | `k9-sidescreen/static/vendor/telepage/bedstead.otf` | CC0-1.0; font by Ben Harris. Source and provenance are recorded in `k9-sidescreen/static/vendor/telepage/VENDORED.md` |
 
 The npm lockfile records licences for the complete dependency tree, including transitive Vue and TypeScript build dependencies. It is not a substitute for this human-readable register.
 
