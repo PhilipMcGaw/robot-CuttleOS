@@ -11,15 +11,16 @@ const staleAfterMs = 30_000;
 const state = {natsConnected: false, dataSource: "demo", telemetry: {}, phosphor: "teletext", page: 100};
 const pageButtons = [...document.querySelectorAll("[data-page]")];
 const k9Mosaic = [
-  "WW......WW",
-  "WWW....WWW",
-  ".WWWWWWWW.",
-  ".WWYWWYWW.",
-  ".WWWWWWWW.",
-  "..WWWWWW..",
-  "..WW..WW..",
-  ".WW....WW.",
-  "WW......WW",
+  ".............WW.....",
+  "............WWWW....",
+  "...........WWWWWW...",
+  "..W......WWYWWWWW...",
+  ".WWWWWWWWWWWWWWWWWW.",
+  ".WWWWWWWWWWWWWWWWWW.",
+  "..WWWWWWWWWWWWWWWW..",
+  "...WWWW....WWWW.....",
+  "...WWWW....WWWW.....",
+  "....................",
 ];
 let staleTimer;
 
@@ -179,12 +180,12 @@ function page103() {
     makeRow(["", "white"]),
     makeRow(["SYSTEM STATUS", "cyan"]),
     makeRow(["", "white"]),
-    makeRow(["MODE: UNAVAILABLE", "red"]),
-    makeRow(["DRIVE: UNAVAILABLE", "red"]),
-    makeRow(["SENSORS: UNAVAILABLE", "red"]),
+    makeRow(["MODE UNAVAILABLE", "red"]),
+    makeRow(["DRIVE UNAVAILABLE", "red"]),
+    makeRow(["SENSOR UNAVAIL.", "red"]),
     makeRow(["", "white"]),
-    makeRow(["Information display only", "yellow"]),
-    makeRow(["Profile fields unavailable", "white"]),
+    makeRow(["INFO DISPLAY ONLY", "yellow"]),
+    makeRow(["NO LIVE MODE DATA", "white"]),
   ]);
 }
 
@@ -229,7 +230,7 @@ function render() {
       renderer.setCell(row, column, cell.character, cell.colour, "black", "bedstead");
     }
   }
-  if (state.page === 103) drawMosaic(k9Mosaic, 5, 29);
+  if (state.page === 103) drawMosaic(k9Mosaic, 8, 20);
   renderer.render();
   crtEffects.apply();
   teletextCanvas.setAttribute("aria-label", `Page ${state.page}. ${pageRows.map(row => row.map(cell => cell.character).join("").trimEnd()).join(". ")}`);
