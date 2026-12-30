@@ -8,7 +8,8 @@ const renderer = new TeletextRenderer(teletextCanvas);
 renderer.font = "bedstead";
 const crtEffects = new CRTEffects(teletextCanvas, effectsCanvas);
 const staleAfterMs = 30_000;
-const state = {natsConnected: false, dataSource: "demo", telemetry: {}, phosphor: "teletext"};
+const state = {natsConnected: false, dataSource: "demo", telemetry: {}, phosphor: "teletext", page: 100};
+const pageButtons = [...document.querySelectorAll("[data-page]")];
 let staleTimer;
 
 crtEffects.settings.scanlines = true;
@@ -74,11 +75,26 @@ function withUnit(item, unit) {
   return item.fresh ? `${item.value} ${unit}`.trim() : item.value;
 }
 
+function fasttextRow() {
+  const cells = [];
+  for (const [label, colour] of [["STATUS", "red"], ["POWER", "green"], ["NETWORK", "yellow"], ["SYSTEM", "cyan"]]) {
+    cells.push({character: "█", colour});
+    for (const character of label.padEnd(9, " ")) cells.push({character, colour: "white"});
+  }
+  return cells;
+}
+
+function withFasttext(rows) {
+  const pageRows = blankRows(rows, 25);
+  pageRows[24] = fasttextRow();
+  return pageRows;
+}
+
 function page100() {
   const battery = field("battery_percentage");
   const voltage = field("battery_voltage");
   const network = field("network_status");
-  return blankRows([
+  return withFasttext([
     topRow("K-9 INFORMATION SERVICE", 100),
     colourBar(),
     makeRow(["", "white"]),
@@ -98,7 +114,69 @@ function page100() {
     makeRow(["INFORMATION DISPLAY ONLY", "cyan"]),
     makeRow(["", "white"]),
     makeRow(["VALUES ARE READ ONLY", "white"]),
-  ], 25);
+  ]);
+}
+
+function page101() {
+  const battery = field("battery_percentage");
+  const voltage = field("battery_voltage");
+  return withFasttext([
+    topRow("K-9 POWER", 101),
+    colourBar(),
+    makeRow(["", "white"]),
+    makeRow(["POWER STATUS", "green"]),
+    makeRow(["", "white"]),
+    makeRow(["BATTERY LEVEL ", "white"], [withUnit(battery, "%"), battery.fresh ? "green" : "red"]),
+    makeRow(["BATTERY VOLTAGE", "white"], [withUnit(voltage, "V"), voltage.fresh ? "green" : "red"]),
+    makeRow(["", "white"]),
+    makeRow(["Battery values are read-only.", "cyan"]),
+    makeRow(["Unavailable values need live telemetry.", "white"]),
+  ]);
+}
+
+function page102() {
+  const network = field("network_status");
+  return withFasttext([
+    topRow("K-9 NETWORK", 102),
+    colourBar(),
+    makeRow(["", "white"]),
+    makeRow(["NETWORK STATUS", "yellow"]),
+    makeRow(["", "white"]),
+    makeRow(["ROBOT NETWORK ", "white"], [network.value, network.fresh ? "green" : "red"]),
+    makeRow(["NATS BROKER   ", "white"], [state.natsConnected ? "CONNECTED" : "OFFLINE", state.natsConnected ? "green" : "red"]),
+    makeRow(["K-9 LINK      ", "white"], ["UNAVAILABLE", "red"]),
+    makeRow(["", "white"]),
+    makeRow(["Broker status is this display's link.", "cyan"]),
+    makeRow(["It does not confirm the robot link.", "white"]),
+  ]);
+}
+
+function page103() {
+  return withFasttext([
+    topRow("K-9 SYSTEM", 103),
+    colourBar(),
+    makeRow(["", "white"]),
+    makeRow(["SYSTEM STATUS", "cyan"]),
+    makeRow(["", "white"]),
+    makeRow(["OPERATING MODE", "white"], ["UNAVAILABLE", "red"]),
+    makeRow(["DRIVE HEALTH   ", "white"], ["UNAVAILABLE", "red"]),
+    makeRow(["SENSOR HEALTH  ", "white"], ["UNAVAILABLE", "red"]),
+    makeRow(["", "white"]),
+    makeRow(["Information display only", "yellow"]),
+    makeRow(["System fields need profile telemetry.", "white"]),
+  ]);
+}
+
+const pages = new Map([[100, page100], [101, page101], [102, page102], [103, page103]]);
+
+function selectPage(pageNumber) {
+  if (!pages.has(pageNumber) || state.page === pageNumber) return;
+  state.page = pageNumber;
+  for (const button of pageButtons) {
+    if (Number(button.dataset.page) === pageNumber) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  }
+  render();
 }
 
 function setPalette() {
@@ -120,7 +198,7 @@ function setPalette() {
 }
 
 function render() {
-  const pageRows = page100();
+  const pageRows = pages.get(state.page)();
   setPalette();
   renderer.clearGrid();
   renderer.clearMosaicOverlay();
@@ -132,9 +210,19 @@ function render() {
   }
   renderer.render();
   crtEffects.apply();
-  teletextCanvas.setAttribute("aria-label", `Page 100. ${pageRows.map(row => row.map(cell => cell.character).join("").trimEnd()).join(". ")}`);
+  teletextCanvas.setAttribute("aria-label", `Page ${state.page}. ${pageRows.map(row => row.map(cell => cell.character).join("").trimEnd()).join(". ")}`);
   scheduleStaleRefresh();
 }
+
+for (const button of pageButtons) {
+  button.addEventListener("click", () => selectPage(Number(button.dataset.page)));
+}
+
+document.addEventListener("keydown", event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+  const pageByKey = {1: 100, 2: 101, 3: 102, 4: 103};
+  if (pageByKey[event.key]) selectPage(pageByKey[event.key]);
+});
 
 function scheduleStaleRefresh() {
   window.clearTimeout(staleTimer);

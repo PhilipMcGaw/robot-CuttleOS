@@ -13,6 +13,12 @@
     <section class="tv-glass" aria-label="Teletext screen">
       <canvas id="teletext-canvas" width="576" height="500" role="img" aria-label="Loading K-9 information page"></canvas>
       <canvas id="effects-canvas" width="576" height="500" aria-hidden="true"></canvas>
+      <nav class="fastext-nav" aria-label="Teletext pages">
+        <button type="button" data-page="100" aria-label="Status page" aria-current="page"></button>
+        <button type="button" data-page="101" aria-label="Power page"></button>
+        <button type="button" data-page="102" aria-label="Network page"></button>
+        <button type="button" data-page="103" aria-label="System page"></button>
+      </nav>
     </section>
   </main>
   <script src="./vendor/teletext-generator/js/renderer.js" defer></script>

@@ -7,7 +7,9 @@ The server subscribes to `k9.telemetry.>` and sends a telemetry snapshot and
 incremental updates to the browser over a WebSocket. The browser does not
 connect to NATS.
 
-The display fills the browser viewport and has no on-screen controls. Use a
+The display fills the browser viewport. Four coloured fastext labels along
+the bottom open the Status, Power, Network, and System pages; each label has a
+full-quarter touch target. Keys 1–4 select the same pages on a keyboard. Use a
 kiosk or full-screen browser session to hide browser chrome. The 40 × 25
 teletext image is centred in a black screen area. Its four margins are set on
 the server in `k9-sidescreen/display_config.json`; the top and bottom values
