@@ -10,6 +10,17 @@ const crtEffects = new CRTEffects(teletextCanvas, effectsCanvas);
 const staleAfterMs = 30_000;
 const state = {natsConnected: false, dataSource: "demo", telemetry: {}, phosphor: "teletext", page: 100};
 const pageButtons = [...document.querySelectorAll("[data-page]")];
+const k9Mosaic = [
+  "WW......WW",
+  "WWW....WWW",
+  ".WWWWWWWW.",
+  ".WWYWWYWW.",
+  ".WWWWWWWW.",
+  "..WWWWWW..",
+  "..WW..WW..",
+  ".WW....WW.",
+  "WW......WW",
+];
 let staleTimer;
 
 crtEffects.settings.scanlines = true;
@@ -90,6 +101,16 @@ function withFasttext(rows) {
   return pageRows;
 }
 
+function drawMosaic(pattern, top, left) {
+  const colours = {W: "white", Y: "yellow"};
+  for (let row = 0; row < pattern.length; row += 1) {
+    for (let column = 0; column < pattern[row].length; column += 1) {
+      const colour = colours[pattern[row][column]];
+      if (colour) renderer.setMosaic(top + row, left + column, [true, true, true, true, true, true], colour);
+    }
+  }
+}
+
 function page100() {
   const battery = field("battery_percentage");
   const voltage = field("battery_voltage");
@@ -158,12 +179,12 @@ function page103() {
     makeRow(["", "white"]),
     makeRow(["SYSTEM STATUS", "cyan"]),
     makeRow(["", "white"]),
-    makeRow(["OPERATING MODE", "white"], ["UNAVAILABLE", "red"]),
-    makeRow(["DRIVE HEALTH   ", "white"], ["UNAVAILABLE", "red"]),
-    makeRow(["SENSOR HEALTH  ", "white"], ["UNAVAILABLE", "red"]),
+    makeRow(["MODE: UNAVAILABLE", "red"]),
+    makeRow(["DRIVE: UNAVAILABLE", "red"]),
+    makeRow(["SENSORS: UNAVAILABLE", "red"]),
     makeRow(["", "white"]),
     makeRow(["Information display only", "yellow"]),
-    makeRow(["System fields need profile telemetry.", "white"]),
+    makeRow(["Profile fields unavailable", "white"]),
   ]);
 }
 
@@ -208,6 +229,7 @@ function render() {
       renderer.setCell(row, column, cell.character, cell.colour, "black", "bedstead");
     }
   }
+  if (state.page === 103) drawMosaic(k9Mosaic, 5, 29);
   renderer.render();
   crtEffects.apply();
   teletextCanvas.setAttribute("aria-label", `Page ${state.page}. ${pageRows.map(row => row.map(cell => cell.character).join("").trimEnd()).join(". ")}`);

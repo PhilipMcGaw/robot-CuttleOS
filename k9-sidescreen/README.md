@@ -9,8 +9,9 @@ connect to NATS.
 
 The display fills the browser viewport. Four coloured fastext labels along
 the bottom open the Status, Power, Network, and System pages; each label has a
-full-quarter touch target. Keys 1–4 select the same pages on a keyboard. Use a
-kiosk or full-screen browser session to hide browser chrome. The 40 × 25
+full-quarter touch target. Keys 1–4 select the same pages on a keyboard. The
+System page includes a small teletext mosaic illustration. Use a kiosk or
+full-screen browser session to hide browser chrome. The 40 × 25
 teletext image is centred in a black screen area. Its four margins are set on
 the server in `k9-sidescreen/display_config.json`; the top and bottom values
 are percentages of viewport height, and the left and right values are
