@@ -10,7 +10,7 @@ from typing import Any
 
 import nats
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse
+from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -135,8 +135,8 @@ app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
 @app.get("/", include_in_schema=False)
-async def home() -> FileResponse:
-    return FileResponse(STATIC_DIR / "index.html")
+async def home() -> RedirectResponse:
+    return RedirectResponse("/static/index.html")
 
 
 @app.websocket("/ws/telemetry")
