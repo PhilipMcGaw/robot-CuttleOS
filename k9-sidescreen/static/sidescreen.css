@@ -1,50 +1,41 @@
 :root {
   color-scheme: dark;
-  font-family: "Courier New", Courier, monospace;
-  background: #080908;
-  color: #e4dfca;
-  --effect-scanlines: .22;
-  --effect-glow: .18;
-  --effect-curvature: .08;
-  --effect-vignette: .25;
-  --effect-noise: .04;
-  --effect-bleed: .06;
+  background: #000;
   --effect-flicker: .015;
-  --effect-persistence: 1px;
-  --phosphor: #fff2d0;
-  --screen-inset: 0px;
+  --margin-top: 0%;
+  --margin-right: 0%;
+  --margin-bottom: 0%;
+  --margin-left: 0%;
 }
 
 * { box-sizing: border-box; }
-body { min-width: 320px; min-height: 100vh; margin: 0; background: radial-gradient(ellipse at 50% 40%, #25251c 0, #0b0c09 45%, #050605 100%); }
-button, select { font: inherit; }
-.television { width: min(100% - 2rem, 70rem); margin: clamp(.8rem, 3vh, 2.5rem) auto; }
-.tv-frame { padding: clamp(.7rem, 2.4vw, 1.4rem); border: 1px solid #44443a; border-radius: 1.5rem; background: linear-gradient(145deg, #24251f, #0d0e0b 58%, #1a1b15); box-shadow: 0 1.5rem 4rem #000b, inset 0 1px #ffffff17; }
-.tv-header, .tv-footer { display: flex; justify-content: space-between; gap: .8rem; color: #a7a48e; font-size: clamp(.6rem, 1.7vw, .75rem); letter-spacing: .12em; }
-.tv-header { padding: 0 .25rem .8rem; }
-.tv-footer { padding: .75rem .25rem 0; letter-spacing: .06em; }
-.tv-footer [data-source="demo"] { color: #ffc46a; font-weight: 700; }
-.tv-footer [data-source="live"] { color: #a0c99a; }
-.tv-footer [data-source="offline"] { color: #ff6969; }
-.tv-glass { position: relative; width: min(calc(100% - var(--screen-inset) - var(--screen-inset)), 58rem); aspect-ratio: 40 / 25; margin-inline: auto; overflow: hidden; border: 1px solid #43443c; border-radius: 2.3%; background: #000; box-shadow: inset 0 0 1.7rem #000, 0 0 1rem #000; animation: tv-flicker 8s infinite steps(2, end); transition: width 100ms ease-out; }
-.tv-glass canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #000; }
+.screen-area {
+  position: fixed;
+  inset: var(--margin-top) var(--margin-right) var(--margin-bottom) var(--margin-left);
+  container-type: size;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+}
+.tv-glass {
+  position: relative;
+  width: min(100%, 160vh);
+  aspect-ratio: 40 / 25;
+  overflow: hidden;
+  background: #000;
+  animation: tv-flicker 8s infinite steps(2, end);
+}
+@supports (width: 1cqw) { .tv-glass { width: min(100cqw, 160cqh); } }
+.tv-glass canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
 #effects-canvas { pointer-events: none; }
-.page-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; margin: 1rem 0 .75rem; }
-.page-nav button, .tuning button, .tuning select { min-height: 2.4rem; margin: 0; padding: .45rem .7rem; border: 1px solid #615f4e; border-radius: .2rem; color: #e7e2cc; background: #11120e; font-size: .75rem; }
-.page-nav button[aria-current="page"], .page-nav button:hover, .tuning button:hover { border-color: #d4c68b; color: #11110b; background: #d4c68b; }
-.tuning { width: min(100%, 58rem); margin-inline: auto; border: 1px solid #303128; background: #10110d; }
-.tuning summary { padding: .65rem .8rem; color: #c6c0a6; cursor: pointer; font-size: .8rem; }
-.tuning__body { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(16rem, 2fr) auto; align-items: end; gap: 1rem; padding: .8rem; border-top: 1px solid #303128; }
-.tuning__phosphor { display: grid; gap: .35rem; color: #bcb79f; font-size: .72rem; }
-.tuning__inset { display: grid; grid-column: 1 / -1; gap: .35rem; color: #bcb79f; font-size: .72rem; }
-.tuning__range { display: flex; align-items: center; gap: .8rem; }
-.tuning__range input { flex: 1; min-width: 0; accent-color: #b7a56c; }
-.tuning__range output { min-width: 4rem; color: #e4dfca; font-variant-numeric: tabular-nums; text-align: right; }
-.tuning select { width: 100%; }
-.tuning__effects { display: grid; grid-template-columns: repeat(4, minmax(4.5rem, 1fr)); gap: .35rem .7rem; }
-.effect-control { display: grid; gap: .2rem; color: #aaa58f; font-size: .62rem; }
-.effect-control input { width: 100%; margin: 0; accent-color: #b7a56c; }
-.television-note { margin: .7rem 0 0; color: #777666; text-align: center; font-size: .65rem; letter-spacing: .08em; }
 @keyframes tv-flicker { 0%, 96%, 98%, 100% { opacity: 1; } 97% { opacity: calc(1 - var(--effect-flicker)); } }
-@media (max-width: 620px) { .television { width: min(100% - .75rem, 70rem); } .tv-frame { border-radius: .9rem; } .tuning__body { grid-template-columns: 1fr; } .tuning__effects { grid-template-columns: repeat(3, minmax(4rem, 1fr)); } }
-@media (prefers-reduced-motion: reduce) { .teletext-grid { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tv-glass { animation: none; } }

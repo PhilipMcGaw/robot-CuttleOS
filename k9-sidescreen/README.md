@@ -7,16 +7,28 @@ The server subscribes to `k9.telemetry.>` and sends a telemetry snapshot and
 incremental updates to the browser over a WebSocket. The browser does not
 connect to NATS.
 
-The first slice uses TelePage's cached 40-column by 25-row renderer with
-original K-9 pages 100 (information), 101 (power), 102 (systems), and 900
-(display test). It can show native teletext colours or warm-white,
-subdued-green, and amber phosphor presentations. Picture tuning controls
-adjust the gap between the television frame and image area, plus scanlines,
-glow, barrel curve, colour bleed, vignette, noise, and flicker. The inset
-setting is saved in the browser when storage is available. Bedstead is bundled
-for the character renderer. The cached upstream
-files and their separate licences are recorded in
-`static/vendor/telepage/VENDORED.md`.
+The display fills the browser viewport and has no on-screen controls. Use a
+kiosk or full-screen browser session to hide browser chrome. The 40 × 25
+teletext image is centred in a black screen area. Its four margins are set on
+the server in `k9-sidescreen/display_config.json`; the top and bottom values
+are percentages of viewport height, and the left and right values are
+percentages of viewport width. Each value must be from 0 to 45. The display
+configuration is read when the server starts, so restart the server after
+editing it over SSH. For example:
+
+```json
+{
+  "margin_top_percent": 8,
+  "margin_right_percent": 5,
+  "margin_bottom_percent": 8,
+  "margin_left_percent": 5
+}
+```
+
+The first slice uses TelePage's cached renderer with Bedstead and canvas CRT
+effects. It presents page 100 with live or clearly labelled demo telemetry.
+The renderer, CRT effects, and font are loaded from
+`static/vendor/teletext-generator/`.
 
 Battery percentage, battery voltage, robot network status, and the NATS
 connection state are displayed when available. NATS connection state describes
@@ -36,17 +48,24 @@ corresponding subject publishes after the service subscribes.
 ## Run locally
 
 From the repository root, create an environment, install the service
-dependencies, and run the server on port 8081:
+dependencies, and launch the server:
 
 ```bash
 python3 -m venv k9-sidescreen/.venv
 k9-sidescreen/.venv/bin/python -m pip install -r k9-sidescreen/requirements.txt
-NATS_URL=nats://localhost:4222 k9-sidescreen/.venv/bin/python -m uvicorn app:app --app-dir k9-sidescreen --host 0.0.0.0 --port 8081
+./k9-sidescreen/run-mac.sh
 ```
 
-Open `http://<pi-address>:8081/` from the iPad or `http://127.0.0.1:8081/` on
-the Pi. Set `NATS_URL` to the broker connection string used by the local NATS
-service. The supplied NATS credentials need permission to subscribe to
+The launcher defaults to `NATS_URL=nats://localhost:4222`, host `0.0.0.0`,
+and port `8081`. Override these when launching if needed, for example:
+
+```bash
+NATS_URL=nats://192.168.1.20:4222 K9_SIDESCREEN_PORT=8090 ./k9-sidescreen/run-mac.sh
+```
+
+Open `http://<server-address>:8081/` from the iPad or
+`http://127.0.0.1:8081/` on the Mac. Set `NATS_URL` to the broker connection
+string used by the local NATS service. The supplied NATS credentials need permission to subscribe to
 `k9.telemetry.>`; K9 Sidescreen has no publish route or publishing code. The
 server has no browser authentication, so run it only on a trusted local
 network or behind an access-controlled proxy.
@@ -55,8 +74,8 @@ network or behind an access-controlled proxy.
 
 Open `k9-sidescreen/static/index.html` directly in a browser. Its local CSS,
 JavaScript, renderer, and font use relative paths. In `file://` mode, the page
-shows representative demo values marked `DEMO VALUES · NOT LIVE` and does not
-attempt a NATS or WebSocket connection.
+uses zero margins, shows representative values marked `DEMO / NOT LIVE`, and
+does not attempt a NATS or WebSocket connection.
 
 This service is not part of the current deployment scripts. It must be started
 separately; no production service unit or provisioning change is included.

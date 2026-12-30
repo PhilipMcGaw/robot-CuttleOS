@@ -50,8 +50,7 @@ The following third-party components are currently shipped by CuttleOS services 
 || jQuery | `cockpit/src/rov_cockpit/static/js/jquery.js` | MIT |
 || jQuery Flight Indicators | `cockpit/src/rov_cockpit/static/js/jquery.flightindicators.js` and `css/flightindicators.css` | GPL-3.0; the upstream notice is retained in `flightindicators.css` |
 || Weather Icons | `cockpit/src/rov_cockpit/static/css/weather-icons*.css` and `font/` | SIL OFL 1.1; retain the upstream font and CSS notices |
-|| TelePage renderer and CRT effects | `k9-sidescreen/static/vendor/telepage/renderer.js` and `crt-effects.js` | MIT; upstream copyright and licence are retained in `k9-sidescreen/static/vendor/telepage/LICENSE` |
-|| Bedstead teletext font | `k9-sidescreen/static/vendor/telepage/bedstead.otf` | CC0-1.0; font by Ben Harris. Source and provenance are recorded in `k9-sidescreen/static/vendor/telepage/VENDORED.md` |
+|| TelePage renderer, CRT effects, editor, templates, and bundled font files | `k9-sidescreen/static/vendor/teletext-generator/` | MIT for the TelePage source; upstream copyright and licence are retained in `k9-sidescreen/static/vendor/teletext-generator/LICENSE`. Bedstead font files are CC0-1.0; font by Ben Harris. |
 
 The npm lockfile records licences for the complete dependency tree, including transitive Vue and TypeScript build dependencies. It is not a substitute for this human-readable register.
 

@@ -16,7 +16,26 @@ from fastapi.staticfiles import StaticFiles
 ROOT = Path(__file__).resolve().parents[1]
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 PROFILE_PATH = Path(os.getenv("K9_SIDESCREEN_PROFILE", str(ROOT / "configs" / "profiles" / "k9.json")))
+DISPLAY_CONFIG_PATH = Path(os.getenv("K9_SIDESCREEN_CONFIG", str(Path(__file__).resolve().parent / "display_config.json")))
 NATS_URL = os.getenv("NATS_URL", "nats://localhost:4222")
+
+
+def load_display_config() -> dict[str, float]:
+    config = json.loads(DISPLAY_CONFIG_PATH.read_text(encoding="utf-8"))
+    sides = ("top", "right", "bottom", "left")
+    margins = {f"margin_{side}_percent": config.get(f"margin_{side}_percent", 0) for side in sides}
+    for key, value in margins.items():
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 45:
+            raise ValueError(f"{DISPLAY_CONFIG_PATH}: {key} must be a number from 0 to 45")
+        margins[key] = float(value)
+    if margins["margin_top_percent"] + margins["margin_bottom_percent"] >= 100:
+        raise ValueError(f"{DISPLAY_CONFIG_PATH}: top and bottom margins leave no display area")
+    if margins["margin_left_percent"] + margins["margin_right_percent"] >= 100:
+        raise ValueError(f"{DISPLAY_CONFIG_PATH}: left and right margins leave no display area")
+    return margins
+
+
+display_config = load_display_config()
 
 profile = json.loads(PROFILE_PATH.read_text(encoding="utf-8"))
 if profile.get("profile_id") != "k9":
@@ -35,7 +54,7 @@ nats_client: Any = None
 def current_snapshot() -> dict[str, Any]:
     if nats_connected:
         telemetry = {name: latest.get(name) for name in telemetry_by_subject}
-        return {"type": "snapshot", "data_source": "live", "nats_connected": True, "telemetry": telemetry}
+        return {"type": "snapshot", "data_source": "live", "nats_connected": True, "telemetry": telemetry, "display_config": display_config}
 
     timestamp = datetime.now(timezone.utc).isoformat()
     demo_values = {
@@ -49,7 +68,7 @@ def current_snapshot() -> dict[str, Any]:
         else None
         for name in telemetry_by_subject
     }
-    return {"type": "snapshot", "data_source": "demo", "nats_connected": False, "telemetry": telemetry}
+    return {"type": "snapshot", "data_source": "demo", "nats_connected": False, "telemetry": telemetry, "display_config": display_config}
 
 
 def publish_to_clients(message: dict[str, Any]) -> None:
