@@ -11,16 +11,15 @@ const staleAfterMs = 30_000;
 const state = {natsConnected: false, dataSource: "demo", telemetry: {}, phosphor: "teletext", page: 100};
 const pageButtons = [...document.querySelectorAll("[data-page]")];
 const k9Mosaic = [
-  ".............WW.....",
-  "............WWWW....",
-  "...........WWWWWW...",
-  "..W......WWYWWWWW...",
-  ".WWWWWWWWWWWWWWWWWW.",
-  ".WWWWWWWWWWWWWWWWWW.",
+  "..............WW....",
+  ".............WWWW...",
+  "............WWWWWW..",
+  "...WW.......WWYWWWWW",
   "..WWWWWWWWWWWWWWWW..",
-  "...WWWW....WWWW.....",
-  "...WWWW....WWWW.....",
-  "....................",
+  "..WWWWWWWWWWWWWWWW..",
+  "..WWWWWWWWWWWWWWWW..",
+  "...WWWW......WWWW...",
+  "...WWWW......WWWW...",
 ];
 let staleTimer;
 
